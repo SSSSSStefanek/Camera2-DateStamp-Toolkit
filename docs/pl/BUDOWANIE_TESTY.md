@@ -12,7 +12,7 @@ python tools\run_host_tests.py
 Testy nie potrzebują urządzenia ani Android SDK. Wynik PASS oznacza jedynie poprawność
 sprawdzonych operacji rdzenia, nie potwierdzenie działania na Androidzie.
 
-## B. Budowanie Androida, do wykonania
+## B. Budowanie Androida lokalnie (opcjonalne)
 1. Zainstaluj Android Studio lub Android SDK Command-line Tools.
 2. Dodaj Android SDK Platform 35 i Build Tools 34.0.0, ustaw ANDROID_HOME
    lub lokalne local.properties. Nie publikuj pliku local.properties.
@@ -25,9 +25,20 @@ gradle --version
 gradle :core:hostTest :datestamp-android:assembleDebug :sample:assembleDebug :datestamp-android:assembleDebugAndroidTest
 ~~~
 Opcjonalnie utwórz wrapper: gradle wrapper --gradle-version 8.9.
-Paczka nie zawiera Gradle/SDK ani binarnego wrappera. Powyższe budowanie nie zostało
-wykonane w środowisku przygotowującym paczkę. Przewidywany wynik to demo
+Paczka nie zawiera Gradle/SDK ani binarnego wrappera. Przewidywany wynik to demo
 sample\build\outputs\apk\debug\sample-debug.apk oraz AAR biblioteki.
+
+### B2. Alternatywa: kompilacja w GitHub Actions
+Sprawdzono pomyślnie na GitHubie (1 min 35 s). Nie trzeba instalować SDK na PC.
+1. Otwórz repozytorium i zakładkę Actions.
+2. Wybierz Build Android demo APK → Run workflow → main.
+3. Po sukcesie otwórz przebieg, przewiń do Artifacts i pobierz Camera2-DateStamp-Demo.
+4. Rozpakuj ZIP, sprawdź SHA-256 APK komendą:
+~~~bat
+certutil -hashfile Camera2-DateStamp-Demo-debug.apk SHA256
+~~~
+Porównaj z SHA256SUMS.txt. Do instalacji poniżej podaj ścieżkę do pobranego APK.
+Workflow kompiluje testy instrumentacyjne, ale ich nie uruchamia.
 
 ## C. Podgląd na telefonie
 Podłącz tylko jedno urządzenie autoryzowane do ADB. Użyj wiersza poleceń, nie TWRP.

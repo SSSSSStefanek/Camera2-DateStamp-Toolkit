@@ -50,9 +50,22 @@ No camera HAL, kernel, flash, HDR, video or Android system settings are modified
 Independent experimental source preview (**v0.1.0-alpha.1**).
 The underlying user experience was successfully tested on Lenovo PHAB Plus PB1-770M
 running a community LineageOS 19.1 variant; that was a different, device-specific
-implementation. The present code has passed host-side tests, but its Android build,
-pixel rendering and camera integration have not been tested on hardware yet.
-It is intended for adaptation, not claimed as universal drop-in compatibility.
+implementation. This independent toolkit passed 3090 host assertions on Windows,
+built successfully on GitHub Actions, and its demo was installed and opened on a
+Lenovo PHAB Plus PB1-770M (Android 12.1 / LineageOS 19.1). The yellow stamp rendered
+on a synthetic image, with an interactive position/size configuration. The displayed
+14-07-2023 matched the device clock at the time of the test. Android instrumentation
+was compiled but not executed, and integration into an actual camera save pipeline
+remains untested. This is a source alpha, not a universal camera patch.
+
+### Demo on real hardware
+
+<img src="docs/DEMO_SCREENSHOT.png" alt="Date stamp preview on Lenovo PHAB Plus, configured bottom left" width="380">
+
+*Actual screenshot of the independent demo; a synthetic test image, not a photograph
+from the phone camera. The default corner is bottom right; the example shows a changed
+setting.* See [test results](docs/TEST_RESULTS.md). The manual [Android build workflow](.github/workflows/build-android-demo.yml)
+can create a debug APK without a local Android SDK.
 
 No proprietary ROM binaries or extracted APKs, signing keys, fonts or device backups
 are distributed. See [provenance](docs/PHABPLUS_PROVENANCE.md) and [license](LICENSE).

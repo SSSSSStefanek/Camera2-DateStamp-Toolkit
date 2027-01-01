@@ -11,7 +11,7 @@ On Linux/macOS use python3 tools/run_host_tests.py. The command compiles core Ja
 sources into a temporary directory, executes assertions, and removes only that
 temporary directory. CI uses the same script. A full JDK is recommended.
 
-## Android build (not yet verified here)
+## Android build (local or GitHub Actions)
 Use JDK 17, Gradle 8.9, Android SDK Platform 35 and Build Tools 34.0.0,
 Android Gradle Plugin 8.7.3. See the official compatibility table:
 https://developer.android.com/build/releases/agp-8-7-0-release-notes
@@ -27,6 +27,15 @@ Optional generate a wrapper with gradle wrapper --gradle-version 8.9.
 The debug demo APK is expected at sample\build\outputs\apk\debug\sample-debug.apk.
 The demo targets API 32 for legacy local testing; it is not prepared for Play Store.
 No extracted APK or signing key is supplied. Android Gradle uses a local debug key.
+
+## Build in GitHub Actions (no local SDK)
+The manual workflow Build Android demo APK has passed on GitHub (first run, 1m35s).
+On GitHub go to Actions → Build Android demo APK → Run workflow → main. Open the
+successful run, download the Camera2-DateStamp-Demo artifact and extract it. It includes
+the debug APK, SHA256SUMS.txt, APK_INFO.txt and BUILD_INFO.txt. On Windows use
+certutil -hashfile Camera2-DateStamp-Demo-debug.apk SHA256 and compare to
+SHA256SUMS.txt before installing. The debug APK is not a camera app and requires
+no camera access. The workflow compiles the instrumentation tests but does not run them.
 
 ## Run on a test phone or emulator
 Use an authorized device; back up important data first. These commands do not change
