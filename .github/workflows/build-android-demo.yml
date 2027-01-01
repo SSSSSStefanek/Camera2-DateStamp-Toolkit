@@ -1,0 +1,76 @@
+# Manual source-alpha Android build. No publishing or device test.
+name: Build Android demo APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+concurrency:
+  group: datestamp-android-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+          cache-disabled: true
+
+      - name: Verify Android SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "${ANDROID_HOME:?}/platforms/android-35"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/apksigner"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/aapt"
+          java -version
+          gradle --version
+
+      - name: Host assertions
+        run: python3 tools/run_host_tests.py
+
+      - name: Compile Android library, demo and instrumentation tests
+        run: >
+          gradle --no-daemon --stacktrace
+          :datestamp-android:assembleDebug
+          :datestamp-android:assembleDebugAndroidTest
+          :sample:assembleDebug
+
+      - name: Verify debug APK and record provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=sample/build/outputs/apk/debug/sample-debug.apk
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$APK"
+          "$ANDROID_HOME/build-tools/34.0.0/aapt" dump badging "$APK" > apk-info.txt
+          grep -F "package: name='org.phabplus.datestamp.sample'" apk-info.txt
+          mkdir artifact
+          cp "$APK" artifact/Camera2-DateStamp-Demo-debug.apk
+          mv apk-info.txt artifact/APK_INFO.txt
+          printf 'Commit: %s\nRun ID: %s\nDebug test build; not a release.\nAndroid instrumentation compiled only, not run.\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > artifact/BUILD_INFO.txt
+          cd artifact
+          sha256sum Camera2-DateStamp-Demo-debug.apk > SHA256SUMS.txt
+
+      - name: Store private test artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Camera2-DateStamp-Demo
+          path: artifact/
+          if-no-files-found: error
+          retention-days: 7

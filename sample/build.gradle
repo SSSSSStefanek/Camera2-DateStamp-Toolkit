@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'org.phabplus.datestamp.sample'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'org.phabplus.datestamp.sample'
+        minSdk 21
+        targetSdk 32
+        versionCode 1
+        versionName '0.1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+dependencies { implementation project(':datestamp-android') }

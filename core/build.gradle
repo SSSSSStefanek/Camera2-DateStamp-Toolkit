@@ -1,0 +1,13 @@
+plugins { id 'java-library' }
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+tasks.register('hostTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.phabplus.datestamp.HostTests'
+}
+tasks.named('check') { dependsOn tasks.named('hostTest') }
+// This repository uses a standalone host test main, not a unit-test framework.
+tasks.named('test') { enabled = false }

@@ -1,0 +1,5 @@
+Camera2-DateStamp-Toolkit
+Original, independent source toolkit inspired by the successful PhabPlus Camera DATE work.
+No upstream camera APK, ROM, proprietary libraries, signing keys or bundled fonts are included.
+Android APIs and the Android build/test toolchain belong to their respective authors.
+This project is not affiliated with or endorsed by Android, LineageOS or any ROM maintainer.
